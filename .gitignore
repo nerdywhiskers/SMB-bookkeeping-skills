@@ -1,0 +1,24 @@
+# Secrets — never commit
+.env
+*.env
+secrets/
+
+# Local business data — this repo is the skills, not anyone's books
+bookkeeping-profile.yml
+**/actual-data/
+**/Business Admin/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (Actual Budget API scripts, if added locally)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

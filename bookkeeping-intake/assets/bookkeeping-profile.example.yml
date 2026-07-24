@@ -1,0 +1,132 @@
+# Example bookkeeping-profile.yml — a solo service LLC, filled in.
+# Copy to <books_root>/bookkeeping-profile.yml and replace values.
+# Unanswered fields stay `null`. Never put secrets in this file.
+
+version: 1
+updated: 2026-07-23
+
+business:
+  legal_name: Example Studio LLC
+  dba: Example Studio
+  entity_type: single-member-llc
+  tax_classification: disregarded-entity
+  ein_on_file: true
+  formed_on: 2026-03-01
+  fiscal_year_end: "12-31"
+  accounting_basis: cash          # accountant-to-confirm
+  jurisdictions:
+    country: US
+    state: CA
+    city: Los Angeles
+    other: []
+  industry: creative services / consulting
+  revenue_model:
+    - services
+    - retainer
+  headcount:
+    owners: 1
+    employees: 0
+    contractors: 2
+
+books:
+  root: F:/Business Admin
+  currency: USD
+  first_book_year: 2026
+  closed_through: 2026-06
+  storage: local
+
+systems:
+  ledger:
+    tool: wave
+    role: source-of-truth
+    api:
+      enabled: true
+      token_env: WAVE_ACCESS_TOKEN
+      business_id_env: WAVE_BUSINESS_ID
+  budget:
+    tool: actual-budget
+    role: cash-plan-only
+    data_path: F:/Business Admin/02 - Bookkeeping/actual-data
+    password_env: ACTUAL_PASSWORD
+  receipts:
+    capture: photo-to-folder
+  email:
+    enabled: false
+    provider: null
+    from_address: null
+    smtp_host: null
+    smtp_port: 587
+    username_env: null
+    password_env: null
+    require_approval: true
+
+accounts:
+  - id: checking-1234
+    kind: bank
+    institution: Example Bank
+    last4: "1234"
+    in_ledger: true
+    reconcile: monthly
+    statement_day: 3
+  - id: card-9876
+    kind: credit-card
+    institution: Example Card
+    last4: "9876"
+    in_ledger: true
+    reconcile: monthly
+    statement_day: 18
+  - id: processor-stripe
+    kind: processor
+    institution: Stripe
+    last4: null
+    in_ledger: true
+    reconcile: monthly
+    statement_day: 1
+
+policies:
+  tax_reserve_pct: null           # accountant to set
+  contractor_reporting_threshold: 600
+  receipt_retention_years: 7
+  receipt_required_above: 0
+  close_deadline_day: 15
+  approval_required:
+    - ledger-write
+    - send-email
+    - new-category
+    - anything-in-closed-period
+
+contacts:
+  owner:
+    name: null
+    email: null
+  accountant:
+    name: null
+    email: null
+    has_ledger_access: false
+  bookkeeper:
+    name: null
+    email: null
+
+compliance_calendar:
+  - name: State LLC annual tax
+    due: "04-15"
+    amount: 800
+    authority: CA FTB
+    notes: Verify current amount and due date each year.
+  - name: Estimated tax payments
+    due: quarterly
+    amount: null
+    authority: IRS + state
+    notes: Owner-level for a pass-through entity. Accountant sets amounts.
+  - name: Contractor information returns
+    due: "01-31"
+    amount: null
+    authority: IRS
+    notes: For vendors over the reporting threshold. Collect tax ID forms before paying.
+
+open_questions:
+  accountant:
+    - Confirm cash vs accrual basis for this entity.
+    - What percentage of receipts should be reserved for taxes?
+    - How should owner estimated tax payments made from the business account be recorded?
+  owner: []
