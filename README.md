@@ -20,6 +20,21 @@ Not tax or legal advice. Every skill defers tax treatment to a qualified account
 Typical flow: `intake → setup → filing → reconcile`, with `wave-api` and `email` used as
 needed.
 
+## Portability/Install
+
+Each skill folder is self-contained: `SKILL.md` with `name` and `description` frontmatter, plus
+`references/`, `assets/`, and `scripts/`.
+
+- **Claude Code** — `~/.claude/skills/` (global) or `<project>/.claude/skills/`
+- **Other agent frameworks** — copy the folders wherever skills or instruction files live; the
+  `SKILL.md` body is plain Markdown. Or just point your agent to this repo and ask them to install:
+  `https://github.com/nerdywhiskers/bookkeeping-skills.git`
+- **No skill system** — paste a `SKILL.md` in as a system prompt and keep the folder alongside
+  it; the reference files are readable on demand
+
+Cross-references between skills use skill names (`bookkeeping-filing`) and relative paths within
+a skill (`references/reconciliation.md`), so the set moves as a unit.
+
 ## Design
 
 **One config, seven consumers.** `bookkeeping-profile.yml` at the books root holds entity type,
@@ -38,20 +53,6 @@ never stated from memory.
 **No dependencies.** All three scripts are Python 3.9+ standard library. `pyyaml` is optional
 (the scaffolder falls back to a regex reader). Node is needed only for the Actual Budget API.
 
-## Portability
-
-Each skill folder is self-contained: `SKILL.md` with `name` and `description` frontmatter, plus
-`references/`, `assets/`, and `scripts/`. Nothing is Claude-specific — no tool allowlists, no
-harness assumptions, no absolute paths.
-
-- **Claude Code** — `~/.claude/skills/` (global) or `<project>/.claude/skills/`
-- **Other agent frameworks** — copy the folders wherever skills or instruction files live; the
-  `SKILL.md` body is plain Markdown
-- **No skill system** — paste a `SKILL.md` in as a system prompt and keep the folder alongside
-  it; the reference files are readable on demand
-
-Cross-references between skills use skill names (`bookkeeping-filing`) and relative paths within
-a skill (`references/reconciliation.md`), so the set moves as a unit.
 
 ## Scripts
 
