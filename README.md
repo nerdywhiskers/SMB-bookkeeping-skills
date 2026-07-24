@@ -1,4 +1,4 @@
-# Bookkeeping Skills
+# SMB Bookkeeping Skills
 
 A portable set of seven agent skills for small-business accounting. Generic across entity types,
 jurisdictions, and tools — configured per business by a single `bookkeeping-profile.yml`.
@@ -22,7 +22,7 @@ needed.
 
 ## Install
 
-Install the way you normally would for any AI agent. 
+Install the way you normally would install skills for any AI agent. 
 
 - **Claude Code** — `~/.claude/skills/` (global) or `<project>/.claude/skills/`
 
