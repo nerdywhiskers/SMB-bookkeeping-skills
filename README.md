@@ -1,6 +1,6 @@
 # Bookkeeping Skills
 
-A portable set of seven skills for small-business accounting. Generic across entity types,
+A portable set of seven agent skills for small-business accounting. Generic across entity types,
 jurisdictions, and tools — configured per business by a single `bookkeeping-profile.yml`.
 
 Not tax or legal advice. Every skill defers tax treatment to a qualified accountant.
@@ -20,20 +20,18 @@ Not tax or legal advice. Every skill defers tax treatment to a qualified account
 Typical flow: `intake → setup → filing → reconcile`, with `wave-api` and `email` used as
 needed.
 
-## Portability/Install
+## Install
 
-Each skill folder is self-contained: `SKILL.md` with `name` and `description` frontmatter, plus
-`references/`, `assets/`, and `scripts/`.
+Install the way you normally would for any AI agent. 
 
 - **Claude Code** — `~/.claude/skills/` (global) or `<project>/.claude/skills/`
-- **Other agent frameworks** — copy the folders wherever skills or instruction files live; the
-  `SKILL.md` body is plain Markdown. Or just point your agent to this repo and ask them to install:
+
+- **Other agent frameworks** — copy the folders wherever skills or instruction files live. Or just point your agent to this repo and ask them to install:
   `https://github.com/nerdywhiskers/bookkeeping-skills.git`
+
 - **No skill system** — paste a `SKILL.md` in as a system prompt and keep the folder alongside
   it; the reference files are readable on demand
 
-Cross-references between skills use skill names (`bookkeeping-filing`) and relative paths within
-a skill (`references/reconciliation.md`), so the set moves as a unit.
 
 ## Design
 
@@ -41,7 +39,7 @@ a skill (`references/reconciliation.md`), so the set moves as a unit.
 jurisdictions, accounts, tools, policies, and the closed-period marker. Skills read it instead
 of re-asking. Schema: `bookkeeping-core/references/profile-schema.md`.
 
-**Safety is structural, not advisory.** Scripts default to dry-run; mutations require an
+**Safety is structural.** Scripts default to dry-run; mutations require an
 explicit `--confirm`. `bookkeeping-core/references/safety-rules.md` defines what an agent may do
 unattended, what needs per-action approval, and what it must never do — file returns, move
 money, delete source documents, edit closed periods.
