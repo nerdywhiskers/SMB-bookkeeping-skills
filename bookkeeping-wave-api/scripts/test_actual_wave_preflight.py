@@ -83,5 +83,19 @@ class CronTests(unittest.TestCase):
         self.adapter.upload.assert_not_called()
 
 
+    def test_dotenv_credential_is_literal(self):
+        path = Path(self.work.name) / 'actual.env'
+        path.write_text("# fixture\nexport ACTUAL_PASSWORD='literal $HOME # text'\n")
+        path.chmod(0o600)
+        self.assertEqual(worker.actual_password({'actual_password_file': path}), 'literal $HOME # text')
+
+    def test_dotenv_credential_rejects_duplicates(self):
+        path = Path(self.work.name) / 'actual.env'
+        path.write_text('ACTUAL_PASSWORD=one\nACTUAL_PASSWORD=two\n')
+        path.chmod(0o600)
+        with self.assertRaisesRegex(worker.Blocked, 'one ACTUAL_PASSWORD'):
+            worker.actual_password({'actual_password_file': path})
+
+
 if __name__ == '__main__':
     unittest.main()

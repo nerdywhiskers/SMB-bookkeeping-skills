@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import tempfile
@@ -70,7 +71,7 @@ def snapshot(cfg, adapter, temp, start, end):
                 rows=[r for r in rows if r['actual_transaction_id'] in account_txns])
 
 
-def sync_bank(cfg, before, cache):
+def actual_password(cfg):
     try:
         path = Path(cfg['actual_password_file'])
         if path.stat().st_mode & 0o077:
@@ -78,8 +79,21 @@ def sync_bank(cfg, before, cache):
         password = path.read_text()
     except (KeyError, OSError):
         raise Blocked('Actual password file missing. Configure it locally before enabling bank sync.') from None
+    if path.suffix == '.env':
+        matches = [m.group(1).strip() for line in password.splitlines()
+                   if (m := re.fullmatch(r'\s*(?:export\s+)?ACTUAL_PASSWORD\s*=(.*)', line))]
+        if len(matches) != 1:
+            raise Blocked('Actual credential .env must contain one ACTUAL_PASSWORD assignment.')
+        password = matches[0]
+        if len(password) >= 2 and password[0] in "'\"" and password[-1] == password[0]:
+            password = password[1:-1]
     if not password.strip():
         raise Blocked('Actual password file is empty.')
+    return password
+
+
+def sync_bank(cfg, before, cache):
+    password = actual_password(cfg)
     helper = Path(__file__).resolve().parent / 'actual_sync/sync.cjs'
     env = {key: os.environ[key] for key in ('HOME', 'PATH', 'TZ', 'NODE_EXTRA_CA_CERTS', 'TMPDIR') if key in os.environ}
     try:

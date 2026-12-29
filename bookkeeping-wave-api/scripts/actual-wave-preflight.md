@@ -9,7 +9,7 @@ Create a private JSON config outside Git with these fields:
 | `actual_data_dir` | Absolute path to local Actual server data (`server-files` and `user-files`) |
 | `server_url` | Actual server URL; use loopback HTTP locally or trusted HTTPS remotely |
 | `budget_name`, `account_name` | Exact names of the active budget and linked checking account |
-| `actual_password_file` | Absolute path to a locally provisioned `0600` password file, never commit it |
+| `actual_password_file` | Absolute path to a local `0600` file containing only the password, or a `0600` `.env` file with one `ACTUAL_PASSWORD=...` assignment (literal; no shell expansion). Never commit it. |
 | `node` | Optional absolute Node executable for cron's restricted PATH |
 | `adapter` | Absolute path to existing local Python export/map/upload adapter |
 | `work_dir`, `output_dir` | Private local dirs for unique snapshots/cron lock and protected export artifacts |
