@@ -1,0 +1,6 @@
+{
+  "name": "actual-wave-bank-sync",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "dependencies": { "@actual-app/api": "26.10.0" }
+}

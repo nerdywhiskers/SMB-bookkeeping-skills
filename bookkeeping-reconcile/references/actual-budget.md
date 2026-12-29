@@ -114,6 +114,10 @@ compatibility guarantee, and Actual's sync layer will not know what you did.
 Close Actual before reading to avoid lock contention, and treat any schema you discover as
 version-specific.
 
+## Scheduled bank refresh before export
+
+For a self-hosted Actual server using SimpleFIN, see the [headless Actual → Wave preflight](../../bookkeeping-wave-api/scripts/actual-wave-preflight.md). The worker verifies checking's bank refresh on the server before treating a quiet window as a successful no-op. Use a historical dry run plus statement and ledger checks for any missed periods.
+
 ## Reconciling Actual against the ledger
 
 Once a month, after both are updated:
