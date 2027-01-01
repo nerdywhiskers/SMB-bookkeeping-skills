@@ -73,6 +73,10 @@ These are the errors that produce materially wrong tax outcomes. Get them right:
 
 ## Audit trail
 
+Keep deployment config, budget and account names or IDs, transaction artifacts, run logs, and
+credentials out of shared skill repos and PRs. Use synthetic examples. Before pushing changes,
+inspect the staged diff, commit message, and author/committer metadata for private details.
+
 Any session that modifies books writes a note to
 `<books_root>/02 - Bookkeeping/Reconciliation Notes/<YYYY>/<YYYY-MM-DD> agent session.md`:
 

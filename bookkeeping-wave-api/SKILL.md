@@ -67,9 +67,12 @@ python scripts/wave.py create-customer --name "Acme Corp" --email ap@acme.com --
 
 ## Working method
 
-**Read first, always.** Before any create or update, run the read commands and show the user
-what's there. Creating a duplicate customer or a second invoice for work already billed is the
-common failure, and both are annoying to unwind in Wave.
+**Read first, always.** Before any create or update, resolve the configured business ID with
+`business(id: $id) { name }`, verify the destination account or record, and show the user what
+is already there. Before a catch-up import or retry after an ambiguous response, check actual
+Wave records (or the UI/export if needed). Absence from a local deduplication file does not
+establish absence from Wave. See [Actual-to-Wave preflight](scripts/actual-wave-preflight.md)
+for separate source-only, dry-run, and approved posting steps.
 
 **Introspect rather than assume.** Wave's public API surface is narrower than the web app, and
 has changed over time. Some things available in the UI — certain report and transaction reads —

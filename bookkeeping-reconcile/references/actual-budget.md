@@ -114,9 +114,17 @@ compatibility guarantee, and Actual's sync layer will not know what you did.
 Close Actual before reading to avoid lock contention, and treat any schema you discover as
 version-specific.
 
-## Scheduled bank refresh before export
+## Diagnose a stale or partial bank refresh
 
-For a self-hosted Actual server using SimpleFIN, see the [headless Actual → Wave preflight](../../bookkeeping-wave-api/scripts/actual-wave-preflight.md). The worker verifies checking's bank refresh on the server before treating a quiet window as a successful no-op. Use a historical dry run plus statement and ledger checks for any missed periods.
+- The title-bar refresh syncs budget data with the Actual server; it does not fetch bank data. Use **All Accounts → Bank Sync** or the linked account's **Bank Sync** action for a bank pull. A healthy device sync or an empty export does not prove the bank feed is current.
+- Check the exact active budget and account. Compare the account's server-side `last_sync` and `bank_sync_status` before and after a refresh, using a fresh server read. A successful pull requires an advanced timestamp and `ok`; even that does not prove statement coverage.
+- On a partial run, report how many accounts verified and how many did not. For `attention-required` or `reauth-required`, have the owner inspect the flagged connection in Actual or SimpleFIN; do not auto-relink or keep retrying. After recovery, compare statements since the last successful refresh and fill any gaps separately.
+
+## Schedule Actual-only refresh and ledger export separately
+
+- Scope an Actual-only batch to one explicitly approved budget. Inventory open, linked accounts before pulling. Use a version-pinned client and send an explicit, nonempty account list to the batch handler. Keep Wave credentials and ledger calls out of this job. Stagger jobs sharing an Actual server and use a shared local lock.
+- Keep successfully refreshed accounts on a partial run, but return nonzero if any account failed or could not be verified. Persist private aggregate status; keep successful runs quiet. Verify schedule, timezone, run history, and private failure delivery separately; queueing an alert is not delivery. Keep the job enabled when it still refreshes healthy accounts unless the owner asks to pause it.
+- For business imports, use the [headless Actual → Wave preflight](../../bookkeeping-wave-api/scripts/actual-wave-preflight.md). Verify the bank refresh before treating zero pending rows as a successful no-op. Dry-run missed dates and compare with statements and Wave before an approved backfill.
 
 ## Reconciling Actual against the ledger
 
